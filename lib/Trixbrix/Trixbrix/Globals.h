@@ -7,6 +7,7 @@ extern volatile enum boom_barrier_position actualBoomBarrierPosition;
 extern char activePcbLed;
 extern char activeSignalLed;
 extern enum mode distanceSensorMode;
+extern enum boom_barrier_direction boomBarrierDirection;
 extern char ledChangeMode;
 extern volatile char buttonPressedOrDistSensWorkedInSwitchMode;
 extern volatile char distSensWorkedInSwitchModeInQueue;

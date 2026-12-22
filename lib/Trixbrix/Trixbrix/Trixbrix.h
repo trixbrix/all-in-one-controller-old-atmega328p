@@ -8,6 +8,7 @@
 #include "Trixbrix/Globals.h"
 #include "Trixbrix/Types.h"
 #include "Trixbrix/ServoLedControl.h"
+#include "Trixbrix/BoomBarrierDirection.h"
 #include "Trixbrix/TimersAndInterruptsHandle.h"
 
 #endif

@@ -164,13 +164,13 @@ void positionBoomBarrierClose(void) {
     activeSignalLed = LED_SIGNAL1;
 
     if(distanceSensorMode == boom_barrier_mode){
-      slowMoveServo(servo2, SERVO2_LEFT_CLICK, SERVO2_RIGHT_CLICK);
+      slowMoveServo(servo2, boomBarrierAngle(opened), boomBarrierAngle(closed));
       switchPosition1();
     } 
   
     if(distanceSensorMode == switch_mode) {
       switchPosition1();
-      slowMoveServo(servo2, SERVO2_LEFT_CLICK, SERVO2_RIGHT_CLICK);
+      slowMoveServo(servo2, boomBarrierAngle(opened), boomBarrierAngle(closed));
     } 
 
     if(distanceSensorMode == boom_barrier_mode) {
@@ -203,13 +203,13 @@ void positionBoomBarrierOpen(void) {
     }
 
     if(distanceSensorMode == boom_barrier_mode) {
-      slowMoveServo(servo2, SERVO2_RIGHT_CLICK, SERVO2_LEFT_CLICK);
+      slowMoveServo(servo2, boomBarrierAngle(closed), boomBarrierAngle(opened));
       switchPosition2();
     } 
     
     if(distanceSensorMode == switch_mode) {
       switchPosition2();
-      slowMoveServo(servo2, SERVO2_RIGHT_CLICK, SERVO2_LEFT_CLICK);
+      slowMoveServo(servo2, boomBarrierAngle(closed), boomBarrierAngle(opened));
     } 
     
     digitalWrite(activePcbLed, LOW);

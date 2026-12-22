@@ -5,6 +5,7 @@ volatile enum boom_barrier_position actualBoomBarrierPosition;
 char activePcbLed;
 char activeSignalLed;
 enum mode distanceSensorMode;
+enum boom_barrier_direction boomBarrierDirection;
 char ledChangeMode;
 volatile char buttonPressedOrDistSensWorkedInSwitchMode;
 volatile char distSensWorkedInSwitchModeInQueue;
@@ -52,6 +53,8 @@ void setup() {
   Serial.println("Communication init baudrate 9600");
   #endif
 
+  boomBarrierDirectionInit(); // before any servo moves, may wait for a button
+
   actualBoomBarrierPosition = closed;
   activePcbLed = 0;
   activeSignalLed = 0;
@@ -76,7 +79,7 @@ void setup() {
   distanceSensorMode = (mode)EEPROM.read(EEPROM_ADDRESS);
 
   switchPosition1();
-  moveServo(servo2, SERVO2_RIGHT_CLICK, 30);
+  moveServo(servo2, boomBarrierAngle(closed), 30);
 
   if((distanceSensorMode != boom_barrier_mode)) {
     

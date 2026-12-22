@@ -31,12 +31,20 @@
 //#define DEBUG_MODE_COOLDOWN_MEASURE
 
 #define EEPROM_ADDRESS 4
+#define EEPROM_ADDRESS_BARRIER_DIRECTION 5 //1 - reversed, anything else (also an empty cell, 0xFF) - standard
 
 #define SERVO1_RIGHT_CLICK 61 //angle for switch servo in position 1
 #define SERVO1_LEFT_CLICK 94 //angle for switch servo in position 2
 #define SERVO2_RIGHT_CLICK -2 //angle for boom barrier  servo in posiotion down
 #define SERVO2_LEFT_CLICK 86 //angle for boom barrier  servo in posiotion up
+//angles for the reversed direction (barriers built mirrored, for left-hand traffic); multiples of SLOW_MOVE_SERVO_MOVE_DIVIDER
+//apart, because slowMoveServo() divides integers, and never negative, because moveServo() takes an unsigned angle
+#define SERVO2_REVERSED_RIGHT_CLICK 88
+#define SERVO2_REVERSED_LEFT_CLICK 0
 #define DIFF 8 //angle which switch servo goes back after reaching position defined by values above, leave 0 for function disable
+
+#define BARRIER_DIRECTION_HOLD_MS 2000 //time [ms] for which one button has to be held at power-on to choose the direction of boom barriers
+#define BARRIER_DIRECTION_RELEASE_TIMEOUT_MS 10000 //time [ms] after which the controller starts even if that button is still pressed
 
 #define COOLDOWN_MS 1100 //time [ms] during which controller is insensitive for signals from distance sensors, used to avoid false reactions caused by gaps between consecutive railroad cars
 
