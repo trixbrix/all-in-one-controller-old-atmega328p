@@ -201,6 +201,7 @@ ISR(PCINT1_vect) {
                       #endif
                   
                   } else if(whichDistSensWorkedPrev != 1) {
+                      iteratorTimer2Loop = 0; // every gap between cars counts anew, or the barriers would rise under the train
                       timerCooldownInit(COOLDOWN_MS);
                   }
 
@@ -219,6 +220,7 @@ ISR(PCINT1_vect) {
                       #endif
                   
                   } else if(whichDistSensWorkedPrev != 2) {
+                      iteratorTimer2Loop = 0; // every gap between cars counts anew, or the barriers would rise under the train
                       timerCooldownInit(COOLDOWN_MS);
                   }
 
