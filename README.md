@@ -20,6 +20,8 @@ The following [constants](lib/Trixbrix/Trixbrix/Defines.h) are responsible for t
 #define DIFF 0 //angle which switch servo goes back after reaching position defined by values above, leave 0 for function disable
 ```
 
+The reversed direction (below) has its own angles, `SERVO2_REVERSED_RIGHT_CLICK` and `SERVO2_REVERSED_LEFT_CLICK`. Keep them a multiple of 44 apart and never negative.
+
 ## How to reverse the boom barriers
 
 Test version, not in the controllers sold so far. Barriers built mirrored (for left-hand traffic) rise when they should fall. To turn the servo the other way:

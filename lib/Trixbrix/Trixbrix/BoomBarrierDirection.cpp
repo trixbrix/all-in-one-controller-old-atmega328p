@@ -49,6 +49,9 @@ void boomBarrierDirectionInit(void) {
   boomBarrierDirection =
     EEPROM.read(EEPROM_ADDRESS_BARRIER_DIRECTION) == reversed_direction ? reversed_direction : standard_direction;
 
+  // right after power-on a pin may still read low before its pull-up settles; with no button pressed nothing is delayed
+  if(!digitalRead(BUTTON_LEFT) || !digitalRead(BUTTON_RIGHT)) delay(50);
+
   if(heldAtPowerOn(BUTTON_LEFT, BUTTON_RIGHT)) chooseDirection(standard_direction, 2);
   else if(heldAtPowerOn(BUTTON_RIGHT, BUTTON_LEFT)) chooseDirection(reversed_direction, 4);
 }
