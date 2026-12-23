@@ -43,9 +43,18 @@ ISR(TIMER2_COMPA_vect) {
     currTime = millis();
   #endif
 
+  if(distanceSensorMode == switch_mode) { // each detector counts its own time, so a train at one does not hold the other
+
+      if(distSens1_SwitchModeCooldownLock) distSens1_SwitchModeCooldownLock--;
+      if(distSens2_SwitchModeCooldownLock) distSens2_SwitchModeCooldownLock--;
+
+      if(!distSens1_SwitchModeCooldownLock && !distSens2_SwitchModeCooldownLock) timerCooldownDeinit();
+      return;
+  }
+
   iteratorTimer2Loop++;
 
-  if(iteratorTimer2Loop == COOLDOWN_MS / 27) { // divider was choosen experimentally
+  if(iteratorTimer2Loop == COOLDOWN_TICKS) {
       iteratorTimer2Loop = 0;
 
       #ifdef DEBUG_MODE_COOLDOWN_MEASURE
@@ -53,15 +62,7 @@ ISR(TIMER2_COMPA_vect) {
       Serial.println(millis() - currTime);
       #endif
 
-      if(distanceSensorMode == switch_mode) {
-
-            if(distSens1_SwitchModeCooldownLock)
-                distSens1_SwitchModeCooldownLock = 0;
-
-            if(distSens2_SwitchModeCooldownLock)
-                distSens2_SwitchModeCooldownLock = 0;
-
-      } else if(distanceSensorMode == boom_barrier_mode) {
+      if(distanceSensorMode == boom_barrier_mode) {
 
           if((whichDistSensWorkedPrev == 0) ||
             ((whichDistSensWorkedPrev == 1) && (digitalRead(DIST_SENS2) == 1)) ||
@@ -165,15 +166,17 @@ ISR(PCINT1_vect) {
                   #ifdef DEBUG_MODE_BASIC
                   Serial.println("DIST_SENS2 worked in switch mode, occurence add to queue");
                   #endif
+        }
 
-        } else if(distSens1_Rising && !distSens1_SwitchModeCooldownLock) {
-                   
-                  distSens1_SwitchModeCooldownLock = 1;
+        // every gap between cars starts the cooldown anew; otherwise it could end inside a later gap of the same train
+        // and the next car would move the switches again
+        if(distSens1_Rising) {
+                  distSens1_SwitchModeCooldownLock = COOLDOWN_TICKS;
                   timerCooldownInit(COOLDOWN_MS);
-        
-        } else if(distSens2_Rising && !distSens2_SwitchModeCooldownLock) {
+        }
 
-                  distSens2_SwitchModeCooldownLock = 1;
+        if(distSens2_Rising) {
+                  distSens2_SwitchModeCooldownLock = COOLDOWN_TICKS;
                   timerCooldownInit(COOLDOWN_MS);
         }
     }

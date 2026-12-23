@@ -47,6 +47,7 @@
 #define BARRIER_DIRECTION_RELEASE_TIMEOUT_MS 10000 //time [ms] after which the controller starts even if that button is still pressed
 
 #define COOLDOWN_MS 1100 //time [ms] during which controller is insensitive for signals from distance sensors, used to avoid false reactions caused by gaps between consecutive railroad cars
+#define COOLDOWN_TICKS (COOLDOWN_MS / 27) //the same time in timer 2 interrupts, at most 127; divider was choosen experimentally, one interrupt is about 33 ms, so 1100 gives about 1.3 s
 
 #define SWITCH_ON_SERVO_DELAY_MS 50 //time [ms] after turning power on the switch servo when command for the servo is going to be sent, after whole switching sequence power is going to be turn off
 #define SWITCH_ON_SERVO_DURATION_MS 180 //time [ms] for which switch servo is powered in single sequence and can move
