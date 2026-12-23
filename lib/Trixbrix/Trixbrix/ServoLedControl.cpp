@@ -29,7 +29,7 @@ void signalLedChange(int changeMode) {
 
 //////////////////////////////////////// MOVE SERVO ////////////////////////////////////////
 
-void moveServo(enum servos servo, unsigned int angle, unsigned int timesOfRepeat) {
+void moveServo(enum servos servo, int angle, unsigned int timesOfRepeat) {
 
   unsigned int pin;
   unsigned int i;

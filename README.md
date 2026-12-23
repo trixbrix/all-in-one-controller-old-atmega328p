@@ -20,7 +20,7 @@ The following [constants](lib/Trixbrix/Trixbrix/Defines.h) are responsible for t
 #define DIFF 0 //angle which switch servo goes back after reaching position defined by values above, leave 0 for function disable
 ```
 
-The reversed direction (below) has its own angles, `SERVO2_REVERSED_RIGHT_CLICK` and `SERVO2_REVERSED_LEFT_CLICK`. Keep them a multiple of 44 apart and never negative.
+The reversed direction (below) has its own angles, `SERVO2_REVERSED_RIGHT_CLICK` and `SERVO2_REVERSED_LEFT_CLICK`. Keep them a multiple of 44 apart.
 
 ## How to reverse the boom barriers
 

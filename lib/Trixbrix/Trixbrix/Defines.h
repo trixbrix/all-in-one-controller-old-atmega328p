@@ -38,7 +38,7 @@
 #define SERVO2_RIGHT_CLICK -2 //angle for boom barrier  servo in posiotion down
 #define SERVO2_LEFT_CLICK 86 //angle for boom barrier  servo in posiotion up
 //angles for the reversed direction (barriers built mirrored, for left-hand traffic); multiples of SLOW_MOVE_SERVO_MOVE_DIVIDER
-//apart, because slowMoveServo() divides integers, and never negative, because moveServo() takes an unsigned angle
+//apart, because slowMoveServo() divides integers
 #define SERVO2_REVERSED_RIGHT_CLICK 88
 #define SERVO2_REVERSED_LEFT_CLICK 0
 #define DIFF 8 //angle which switch servo goes back after reaching position defined by values above, leave 0 for function disable
