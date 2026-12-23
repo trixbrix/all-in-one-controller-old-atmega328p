@@ -128,8 +128,13 @@ void loop() {
 
             buttonPressedOrDistSensWorkedInSwitchMode = 1;
 
-            if(distanceSensorMode == boom_barrier_mode)
+            if(distanceSensorMode == boom_barrier_mode) {
+              // the cooldown of a train that has just left has to stop too, or its end would lower the barriers again
+              cli();
               resetStateAfterBoomBarrierSeq();
+              timerCooldownDeinit();
+              sei();
+            }
 
             #ifdef DEBUG_MODE_BASIC
             Serial.println("RIGHT pressed");
