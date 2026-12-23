@@ -22,16 +22,18 @@ The following [constants](lib/Trixbrix/Trixbrix/Defines.h) are responsible for t
 
 The reversed direction (below) has its own angles, `SERVO2_REVERSED_RIGHT_CLICK` and `SERVO2_REVERSED_LEFT_CLICK`. Keep them a multiple of 44 apart.
 
-## How to reverse the boom barriers
+## How to set the boom barriers for left-hand traffic
 
-Test version, not in the controllers sold so far. Barriers built mirrored (for left-hand traffic) rise when they should fall. To turn the servo the other way:
+The arm comes down on the other side. The servo horn stays screwed on; only the arm is put on it the other way up.
 
-1. Unplug the power.
-2. Hold **one** red button and plug the power back in. Keep holding until both LEDs blink (more than 2 seconds), then release.
-   - **right** button: reversed direction, 4 blinks
-   - **left** button: standard direction, 2 blinks
+1. Pull the arm off the barrier. With the arm on, the servo would push it into the ground.
+2. Unplug the power.
+3. Hold the **right** red button and plug the power back in. Keep holding until both LEDs blink 4 times (more than 2 seconds), then release. The horn turns by half a turn.
+4. Put the arm back on, pointing up.
 
-The choice is remembered without power. It applies to every barrier connected to the controller and does not change the lights, the detectors or the switches.
+To go back, do the same with the **left** button: 2 blinks.
+
+The choice is remembered without power. It applies to every barrier connected to the controller and does not change the lights, the detectors or the switches. If the horn has been unscrewed and turned by 90 degrees (the older way to build a mirrored barrier), screw it back as it was first.
 
 ## How to contribute
 
