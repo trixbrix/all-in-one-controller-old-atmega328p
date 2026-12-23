@@ -1,4 +1,6 @@
-# All-In-One Controller 2.0 - Trixbrix.eu
+# All-In-One Controller (old, ATmega328P) - Trixbrix.eu
+
+> This is the firmware of the older All-In-One Controller, the one with red buttons. The new All-In-One Controller 2.0, built on the ESP32, is a separate product and does not run this code.
 
 This is the code powering the functionality of our All-In-One Controller. The controller is capable of controlling servos, LEDs and getting feedback from IR detectors.
 The code is organized as a simple Arduino / Plarform.io project. The heart of the controller is the ATmega328p. You can upload new firmware to the controller using a micro-USB cable.
