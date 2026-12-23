@@ -37,11 +37,11 @@
 #define SERVO1_LEFT_CLICK 94 //angle for switch servo in position 2
 #define SERVO2_RIGHT_CLICK -2 //angle for boom barrier  servo in posiotion down
 #define SERVO2_LEFT_CLICK 86 //angle for boom barrier  servo in posiotion up
-//angles for the reversed direction (left-hand traffic): the standard ones mirrored around 88, so the servo horn stays screwed on
-//as it is and only the arm is put on it the other way up; multiples of SLOW_MOVE_SERVO_MOVE_DIVIDER apart, because
-//slowMoveServo() divides integers
-#define SERVO2_REVERSED_RIGHT_CLICK 178
-#define SERVO2_REVERSED_LEFT_CLICK 90
+//angles for the reversed direction (left-hand traffic): about half a turn from the standard ones, so the servo horn stays screwed
+//on as it is and only the arm is put on it the other way up; tuned on a real barrier, where 178 and 90 left the arm 12 degrees
+//too high; multiples of SLOW_MOVE_SERVO_MOVE_DIVIDER apart, because slowMoveServo() divides integers
+#define SERVO2_REVERSED_RIGHT_CLICK 166
+#define SERVO2_REVERSED_LEFT_CLICK 78
 #define DIFF 8 //angle which switch servo goes back after reaching position defined by values above, leave 0 for function disable
 
 #define BARRIER_DIRECTION_HOLD_MS 2000 //time [ms] for which one button has to be held at power-on to choose the direction of boom barriers
