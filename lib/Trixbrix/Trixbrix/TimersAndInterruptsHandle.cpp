@@ -185,6 +185,11 @@ ISR(PCINT1_vect) {
 
     if(distanceSensorMode == boom_barrier_mode) {
 
+        // every gap at the exit detector counts anew, also while the train still covers the entrance one; otherwise
+        // the cooldown could end inside a gap and the barriers would rise under the train
+        if((whichDistSensWorkedPrev == 1 && distSens2_Rising) || (whichDistSensWorkedPrev == 2 && distSens1_Rising))
+                  iteratorTimer2Loop = 0;
+
         if((risingOrFallingDistSens1 == 0 && distSens1_Rising == 1 && digitalRead(DIST_SENS2)) ||
           (risingOrFallingDistSens1 == 1 && distSens1_Falling == 1 && digitalRead(DIST_SENS2))) {
 
@@ -201,7 +206,6 @@ ISR(PCINT1_vect) {
                       #endif
                   
                   } else if(whichDistSensWorkedPrev != 1) {
-                      iteratorTimer2Loop = 0; // every gap between cars counts anew, or the barriers would rise under the train
                       timerCooldownInit(COOLDOWN_MS);
                   }
 
@@ -220,7 +224,6 @@ ISR(PCINT1_vect) {
                       #endif
                   
                   } else if(whichDistSensWorkedPrev != 2) {
-                      iteratorTimer2Loop = 0; // every gap between cars counts anew, or the barriers would rise under the train
                       timerCooldownInit(COOLDOWN_MS);
                   }
 
